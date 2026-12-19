@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-navy-950 text-slate-100 antialiased;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(6, 182, 212, 0.08), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(59, 130, 246, 0.08), transparent 34%);
+    background-attachment: fixed;
+  }
+
+  /* Custom sleek scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a1224;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e3158;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2c4575;
+  }
+}
+
+@layer components {
+  .cw-card {
+    @apply rounded-2xl border border-navy-700/80 bg-navy-900/80 backdrop-blur-sm;
+  }
+  .cw-card-hover {
+    @apply cw-card transition-colors duration-200 hover:border-cyan-500/40;
+  }
+  .cw-input {
+    @apply w-full rounded-xl border border-navy-700 bg-navy-950/90 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 transition focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/20;
+  }
+  .cw-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:from-cyan-400 hover:to-blue-500 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .cw-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-navy-600 bg-navy-800/80 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-cyan-500/50 hover:bg-navy-800 hover:text-white disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .cw-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-sm font-medium text-rose-300 transition hover:bg-rose-500/20 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .cw-label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400;
+  }
+}
