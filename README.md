@@ -126,7 +126,7 @@ The workload request schema uses Zod to normalize numeric form values and enforc
 ## REST API Documentation
 
 ### 1. `GET /health`
-Returns service health for deployment checks.
+Returns service health for deployment checks. Both `/health` and `/api/health` send `Cache-Control: no-store, max-age=0` so monitoring receives a fresh response.
 ```json
 {
   "status": "ok",
