@@ -55,21 +55,33 @@ export async function POST(request: Request) {
     );
   }
 
+  let body: unknown;
   try {
-    const body = await request.json();
-    const rawInput = body?.input ?? body;
-    const parsed = workloadInputSchema.safeParse(rawInput);
+    body = await request.json();
+  } catch {
+    return NextResponse.json(
+      { configured: true, error: "Request body must be valid JSON." },
+      { status: 400 }
+    );
+  }
 
-    if (!parsed.success) {
-      return NextResponse.json(
-        {
-          error: "Invalid workload input.",
-          details: parsed.error.flatten().fieldErrors,
-        },
-        { status: 400 }
-      );
-    }
+  const rawInput =
+    typeof body === "object" && body !== null && "input" in body
+      ? (body as { input?: unknown }).input ?? body
+      : body;
+  const parsed = workloadInputSchema.safeParse(rawInput);
 
+  if (!parsed.success) {
+    return NextResponse.json(
+      {
+        error: "Invalid workload input.",
+        details: parsed.error.flatten().fieldErrors,
+      },
+      { status: 400 }
+    );
+  }
+
+  try {
     // Recompute deterministically on the server so persisted math cannot be tampered with.
     const result = runCloudWiseEstimate(parsed.data);
     const scenario = await saveScenario(parsed.data, result);
