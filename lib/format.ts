@@ -13,6 +13,7 @@ export function formatINR(amount: number, showDecimals = false): string {
 }
 
 export function formatINRCompact(amount: number): string {
+  if (!Number.isFinite(amount)) return "₹0";
   const abs = Math.abs(amount);
   const sign = amount < 0 ? "-" : "";
   if (abs >= 10000000) {
