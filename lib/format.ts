@@ -33,7 +33,8 @@ export function formatHourLabel(hour: number): string {
 }
 
 export function formatNumber(n: number): string {
-  return new Intl.NumberFormat("en-IN").format(Math.round(n));
+  const safe = Number.isFinite(n) ? n : 0;
+  return new Intl.NumberFormat("en-IN").format(Math.round(safe));
 }
 
 export function formatPct(n: number, digits = 1): string {
