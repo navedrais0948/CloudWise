@@ -53,6 +53,6 @@ export const workloadInputSchema = z.object({
   ),
   osLevelControl: z.boolean(),
   dataMustStayOnCampus: z.boolean(),
-});
+}).strict("Unknown workload fields are not allowed.");
 
 export type ValidatedWorkloadInput = z.infer<typeof workloadInputSchema>;
