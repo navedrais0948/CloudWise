@@ -22,7 +22,7 @@ export const workloadInputSchema = z.object({
     .min(2, "Workload name must be at least 2 characters.")
     .max(80, "Workload name must be 80 characters or fewer.")
     .refine(
-      (value) => !/[\\u0000-\\u001F\\u007F]/.test(value),
+      (value) => !/[\u0000-\u001F\u007F]/.test(value),
       "Workload name cannot contain control characters."
     ),
   users: numberInput(
