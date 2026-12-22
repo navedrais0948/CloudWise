@@ -76,6 +76,7 @@ export async function POST(request: Request) {
       {
         error: "Invalid workload input.",
         details: parsed.error.flatten().fieldErrors,
+        formErrors: parsed.error.flatten().formErrors,
       },
       { status: 400 }
     );
