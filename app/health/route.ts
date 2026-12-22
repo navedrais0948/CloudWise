@@ -16,6 +16,6 @@ export async function GET() {
       problem: PROJECT_META.problemNumber,
       commit,
     },
-    { status: 200 }
+    { status: 200, headers: { "Cache-Control": "no-store, max-age=0" } }
   );
 }
