@@ -177,6 +177,21 @@ Deletes a saved scenario by UUID from Neon PostgreSQL.
 
 ---
 
+## Quality Checks
+
+GitHub Actions runs these checks on every push and pull request targeting `main`:
+
+```bash
+npm ci
+npm run lint
+npm run typecheck
+npm run build
+```
+
+The workflow is defined in `.github/workflows/ci.yml`. It verifies linting, TypeScript validation, and a production build in a clean CI environment.
+
+---
+
 ## Local Setup
 
 ### Prerequisites
