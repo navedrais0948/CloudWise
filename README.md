@@ -121,6 +121,8 @@ types/
 
 ## Input Validation and API Safety
 
+CloudWise disables Next.js's default `X-Powered-By` response header and applies baseline browser security headers, including content-type sniffing protection, clickjacking protection, a restrictive referrer policy, and a Permissions-Policy.
+
 The workload request schema uses Zod to normalize numeric form values and enforce limits before estimation. Unknown top-level workload fields are rejected rather than silently ignored, helping catch client/server contract mismatches early. Numeric inputs reject blank strings, booleans, null values, non-finite values, and out-of-range values; workload names reject control characters; hourly traffic must contain exactly 24 entries. Validation responses separate field-level `details` from object-level `formErrors`, so rejected unknown fields are visible to API clients instead of being hidden by Zod's field-only error flattening.
 
 ## REST API Documentation
