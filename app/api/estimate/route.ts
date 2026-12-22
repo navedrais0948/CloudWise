@@ -5,27 +5,36 @@ import { workloadInputSchema } from "@/lib/validation";
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
+  let body: unknown;
+
   try {
-    const body = await request.json();
-    const parsed = workloadInputSchema.safeParse(body);
+    body = await request.json();
+  } catch {
+    return NextResponse.json(
+      { error: "Request body must be valid JSON." },
+      { status: 400 }
+    );
+  }
 
-    if (!parsed.success) {
-      return NextResponse.json(
-        {
-          error: "Invalid workload input.",
-          details: parsed.error.flatten().fieldErrors,
-        },
-        { status: 400 }
-      );
-    }
+  const parsed = workloadInputSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      {
+        error: "Invalid workload input.",
+        details: parsed.error.flatten().fieldErrors,
+      },
+      { status: 400 }
+    );
+  }
 
+  try {
     const result = runCloudWiseEstimate(parsed.data);
     return NextResponse.json(result, { status: 200 });
   } catch (error) {
-    const message =
-      error instanceof SyntaxError
-        ? "Request body must be valid JSON."
-        : "Failed to calculate cloud estimate.";
-    return NextResponse.json({ error: message }, { status: 400 });
+    console.error("POST /api/estimate error:", error);
+    return NextResponse.json(
+      { error: "Failed to calculate cloud estimate." },
+      { status: 500 }
+    );
   }
 }
